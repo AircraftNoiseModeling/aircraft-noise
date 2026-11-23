@@ -1,0 +1,12 @@
+.vscode/
+
+tests/output/
+output/
+__pycache__/
+*.pyc
+
+# large uncompressed copy of tests/data/belevingsvlucht.json.gz
+tests/data/belevingsvlucht.json
+
+# documentation site built by zensical
+site/

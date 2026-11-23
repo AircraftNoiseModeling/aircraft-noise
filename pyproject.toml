@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aircraft-noise"
+version = "0.1.0"
+description = "Aircraft noise around airports after ECAC Doc 29, 5th edition"
+readme = "README.md"
+authors = [
+    { name = "Ignacio SOTO MOLINA" },
+    { name = "Valentin LE BESCOND" },
+]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2,<3",
+    "openpyxl>=3.1",
+    "platformdirs>=4.0",
+    "pyproj>=3.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/AircraftNoiseModeling/aircraft-noise"
+Source = "https://github.com/AircraftNoiseModeling/aircraft-noise"
+Issues = "https://github.com/AircraftNoiseModeling/aircraft-noise/issues"
+
+[project.optional-dependencies]
+airports = ["traffic"]  # Airport.from_traffic()
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aircraft_noise"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/aircraft_noise", "tests", "README.md", "LICENSE"]
+exclude = ["tests/data", "**/__pycache__"]
+
+[tool.ruff]
+target-version = "py311"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "pytest>=9.0.2",
+    "plotly>=6.6.0",
+    "ruff==0.16.1",  # pinned: its default rule set changes between versions
+    "traffic",
+    "geopandas",
+]
+docs = [
+    "mkdocstrings-python>=2.0.11",
+    "zensical==0.1.3",  # pinned: 0.x, in beta
+]
