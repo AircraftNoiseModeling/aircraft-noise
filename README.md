@@ -1,5 +1,13 @@
 # aircraft-noise
 
+[![Tests](https://github.com/AircraftNoiseModeling/aircraft-noise/actions/workflows/tests.yml/badge.svg)](https://github.com/AircraftNoiseModeling/aircraft-noise/actions/workflows/tests.yml)
+[![Docs](https://github.com/AircraftNoiseModeling/aircraft-noise/actions/workflows/docs.yml/badge.svg)](https://aircraftnoisemodeling.github.io/aircraft-noise/)
+[![PyPI](https://img.shields.io/pypi/v/aircraft-noise)](https://pypi.org/project/aircraft-noise/)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](https://pypi.org/project/aircraft-noise/)
+[![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](https://github.com/AircraftNoiseModeling/aircraft-noise/blob/main/LICENSE)
+
+**Documentation: <https://aircraftnoisemodeling.github.io/aircraft-noise/>**
+
 Aircraft noise around airports in Python, after **ECAC.CEAC Doc 29, 5th edition** (*Report
 on Standard Method of Computing Noise Contours around Civil Airports*, endorsed by DGCA/166
 on 19 May 2026), Volume 2, the technical guide.

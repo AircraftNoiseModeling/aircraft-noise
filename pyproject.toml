@@ -14,6 +14,13 @@ authors = [
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
 dependencies = [
     "numpy>=1.26",
     "pandas>=2.2,<3",
@@ -24,6 +31,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/AircraftNoiseModeling/aircraft-noise"
+Documentation = "https://aircraftnoisemodeling.github.io/aircraft-noise/"
 Source = "https://github.com/AircraftNoiseModeling/aircraft-noise"
 Issues = "https://github.com/AircraftNoiseModeling/aircraft-noise/issues"
 
