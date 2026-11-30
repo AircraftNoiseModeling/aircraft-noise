@@ -1,0 +1,66 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:  # run by publish.yml before a release goes out
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow_ref }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - name: Ruff
+        run: uv run --locked ruff check src tests
+
+  test:
+    name: pytest (Python ${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python-version: "3.13"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: uv sync --locked
+
+      # The ANP 2.3 database is downloaded from EASA once and kept in the Actions cache.
+      # If EASA cannot be reached, the tests that need it are skipped (tests/conftest.py).
+      - name: Restore the ANP 2.3 database
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            ~/.cache/aircraft_noise
+            ~/AppData/Local/aircraft_noise
+          key: anp23-${{ runner.os }}-${{ hashFiles('src/aircraft_noise/anp/loaders/anp23_loader.py') }}
+          restore-keys: anp23-${{ runner.os }}-
+      - name: Download the ANP 2.3 database
+        continue-on-error: true
+        run: >
+          uv run --locked python -c "from aircraft_noise.anp.loaders.anp23_loader import ensure_anp_database, ensure_substitutions;
+          print(ensure_anp_database()); print(ensure_substitutions())"
+
+      - name: Pytest
+        run: uv run --locked pytest -rs
