@@ -1,0 +1,98 @@
+[project]
+site_name = "aircraft-noise"
+site_description = "Aircraft noise around airports after ECAC Doc 29, 5th edition"
+site_url = "https://aircraftnoisemodeling.github.io/aircraft-noise/"
+repo_url = "https://github.com/AircraftNoiseModeling/aircraft-noise"
+repo_name = "AircraftNoiseModeling/aircraft-noise"
+edit_uri = "edit/main/docs/"
+copyright = "aircraft-noise is distributed under the GNU GPL v3 or later"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Guides" = [
+    { "Flights from radar tracks" = "guides/flights.md" },
+    { "Noise maps with a scene" = "guides/scenes.md" },
+    { "Doc 29 profiles on a ground track" = "guides/profiles.md" },
+    { "Doc 29 in the code" = "doc29.md" },
+  ] },
+  { "Design" = [
+    { "Overview" = "overview.md" },
+    { "Segment noise" = "segment_noise.md" },
+    { "Movement processor" = "movement_processor.md" },
+    { "Validation" = "validation.md" },
+    { "Limitations" = "limitations.md" },
+  ] },
+  { "API reference" = [
+    "reference/index.md",
+    { "Units and geometry" = "reference/units.md" },
+    { "Airport" = "reference/airport.md" },
+    { "Flight" = "reference/flight.md" },
+    { "Scene" = "reference/scene.md" },
+    { "Segment noise" = "reference/acoustics.md" },
+    { "ANP database" = "reference/anp.md" },
+    { "Inference" = "reference/inference.md" },
+    { "Doc 29 profiles" = "reference/segmentation.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.snippets = {}  # docs/index.md includes README.md
+pymdownx.tabbed.alternate_style = true
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_source = false
+show_root_heading = true
+show_symbol_type_heading = true
+show_symbol_type_toc = true
+members_order = "source"
