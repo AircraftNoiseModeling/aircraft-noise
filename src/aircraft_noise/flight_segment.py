@@ -231,11 +231,12 @@ class FlightSegment:
         )
         elevation_angle_beta_sel = np.where(behind | ahead, beta_outside, elevation_angle_to_Sp_betap)
 
-        # Doc 29 §4.5.2: φ = β ± ε, plus for observers to starboard (right of the flight direction)
+        # Doc 29 §4.5.2: φ = β ± ε, plus for observers to starboard (right of the flight direction);
+        # zero when Sp is below the receiver
         bank_angle_epsilon = self.get_bank_angle()
         starboard = np.where(dx * ry - dy * rx < 0.0, 1.0, -1.0)
         depression_angle_phi = np.where(
-            projected_height_Sp < 0.0, 0.0, elevation_angle_to_Sp_betap + starboard * bank_angle_epsilon
+            projected_height_Sp < z, 0.0, elevation_angle_to_Sp_betap + starboard * bank_angle_epsilon
         )
 
         return GeometrySituation(

@@ -17,6 +17,7 @@ The last section lists what is not implemented.
 | Doc 29 | subject | code |
 |---|---|---|
 | §3.3.2 | ground track coordinate, from the start of roll or the landing threshold | [`create_from_routes`][aircraft_noise.segmentation.ground_track.create_from_routes] |
+| §3.3.4 | topography: aircraft height above the receiver (receiver elevations given by the user, no terrain model) | [`FlightSegment.get_geometry_situation`][aircraft_noise.flight_segment.FlightSegment.get_geometry_situation] |
 | §3.4 | arrival profile put relative to the landing threshold | [`create_profile_from_fixpoints`][aircraft_noise.segmentation.profile.create_profile_from_fixpoints] |
 | §3.5 | minimum height of a noise source, 1 m | [`create_profile_from_fixpoints`][aircraft_noise.segmentation.profile.create_profile_from_fixpoints], [`GROUND_NODE_HEIGHT`][aircraft_noise.flight.stages.GROUND_NODE_HEIGHT] |
 | §3.6.1, eq. 3-2b, 3-2d | interpolation of speed and power along a segment | [`create_profile_from_fixpoints`][aircraft_noise.segmentation.profile.create_profile_from_fixpoints] |
@@ -71,7 +72,6 @@ The last section lists what is not implemented.
 
 | Doc 29 | subject |
 |---|---|
-| §3.3.4 | topography: the ground is flat, at the airport level |
 | §3.4.2 | lateral dispersion of ground tracks |
 | §4.5.8 | line-of-sight blockage |
 | §5.2 | weighted number of operations: every flight is computed individually |

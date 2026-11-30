@@ -15,9 +15,11 @@ scene.add_receiver_xy(-3000.0, 8000.0, height=Distance(1.2))   # east, north (m)
 grid = scene.add_receiver_grid(Distance(10_000.0), Distance(500.0))
 ```
 
-A receiver is 4 m above the ground unless told otherwise. The ground is flat, at the
-airport level. The grid covers ±10 km around the reference point, 500 m apart: 41 × 41
-receivers, in rows from south to north, east varying fastest.
+A receiver is 4 m above the ground unless told otherwise. Heights are counted from the
+airport level: where the ground is higher or lower than the airport, add its elevation
+relative to the airport to the receiver height (§3.3.4). The grid covers ±10 km around the
+reference point, 500 m apart: 41 × 41 receivers, in rows from south to north, east varying
+fastest.
 
 ## Event levels
 

@@ -153,8 +153,9 @@ by point and animates the footprint building up. Both need the ANP 2.3 database 
 
 ## Limitations
 
-- A-weighted SEL and LAmax only. Flat ground: no terrain and no line-of-sight blockage
-  (Vol 2 §4.5.8). No lateral dispersion of tracks (§3.4.2).
+- A-weighted SEL and LAmax only. No terrain model: the ground elevation at a receiver goes
+  into its height. No line-of-sight blockage (Vol 2 §4.5.8). No lateral dispersion of
+  tracks (§3.4.2).
 - The NPD data are used as tabulated, with the impedance adjustment (§4.2.1). Their
   conditions of application (§2.5) are not checked, and their conversion to other
   atmospheric conditions (Appendix D) is not implemented.

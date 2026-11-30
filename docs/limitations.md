@@ -6,8 +6,9 @@ lists what is implemented.
 ## Noise model
 
 - A-weighted SEL and LAmax only.
-- Flat ground at the airport level: no topography (§3.3.4) and no line-of-sight blockage
-  (§4.5.8).
+- No terrain model: topography (§3.3.4) is taken into account through the receiver heights
+  only, which must then include the ground elevation relative to the airport. No
+  line-of-sight blockage (§4.5.8).
 - No lateral dispersion of ground tracks (§3.4.2).
 - No contour tracing or grid refinement (chapter 6): levels are computed at the receivers
   given.

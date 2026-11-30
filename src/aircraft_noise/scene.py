@@ -62,7 +62,11 @@ DEFAULT_PARAMETERS = SceneParameters()
 
 @dataclass(frozen=True)
 class Receiver:
-    """A point where noise levels are evaluated: position and height above the local ground."""
+    """
+    A point where noise levels are evaluated: position and height above the airport level,
+    i.e. the ground elevation relative to the airport plus the height above the ground
+    (Doc 29 5th ed. Vol 2 §3.3.4).
+    """
 
     latitude: float
     longitude: float
